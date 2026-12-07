@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Аврора: управління змінами 2022–2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --y: #F5C542;
+  --y-soft: #FFF7DC;
+  --o: #EE8A2B;
+  --o-grad: linear-gradient(135deg, #F59E0B, #EA580C);
+  --t: #149E92;
+  --t-grad: linear-gradient(135deg, #1FA79A, #0F766E);
+  --n: #1E293B;
+  --n-grad: linear-gradient(135deg, #1E293B, #0F172A);
+  --muted: #475569;
+  --bg: #FDFBF7;
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --shadow-sm: 0 4px 14px rgba(30, 41, 59, 0.05);
+  --shadow-md: 0 10px 28px rgba(30, 41, 59, 0.08), 0 2px 6px rgba(30, 41, 59, 0.04);
+  --shadow-lg: 0 18px 40px rgba(30, 41, 59, 0.12);
+}
+
+* { box-sizing: border-box; margin: 0; }
+html, body {
+  height: 100%;
+  background: #0F172A;
+  overflow: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--n);
+  -webkit-font-smoothing: antialiased;
+}
+
+#st {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1280px;
+  height: 720px;
+  transform-origin: center;
+  overflow: hidden;
+  background: var(--bg);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.55);
+}
+
+/* Слайди та фонові градієнти */
+.s {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 92% 8%, rgba(245, 197, 66, 0.16), transparent 42%),
+              radial-gradient(circle at 8% 92%, rgba(31, 167, 154, 0.10), transparent 45%),
+              var(--bg);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .65s cubic-bezier(.22, 1, .36, 1), transform .65s cubic-bezier(.22, 1, .36, 1);
+  transform: scale(1.03);
+}
+.s.on { opacity: 1; visibility: visible; transform: none; }
+.s.y {
+  background: radial-gradient(circle at 12% 15%, rgba(245, 197, 66, 0.24), transparent 48%),
+              radial-gradient(circle at 88% 85%, rgba(238, 138, 43, 0.14), transparent 50%),
+              linear-gradient(135deg, #FFFDF7 0%, #FFF9E6 55%, #F2FBF9 100%);
+}
+.s.z {
+  background: radial-gradient(circle at 88% 12%, rgba(31, 167, 154, 0.15), transparent 45%),
+              radial-gradient(circle at 10% 85%, rgba(245, 197, 66, 0.15), transparent 45%),
+              linear-gradient(160deg, #FDFBF7 0%, #F1FAF8 100%);
+}
+
+/* Делікатна декоративна сітка на фоні */
+.s::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(30, 41, 59, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  z-index: 0;
+}
+.s > * { z-index: 1; }
+
+/* Заголовки слайдів */
+.t {
+  position: absolute;
+  left: 56px;
+  top: 28px;
+  font: 800 38px/1.12 'Montserrat', sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--n);
+  z-index: 2;
+}
+.t::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 6px;
+  background: var(--o-grad);
+  border-radius: 99px;
+  margin-top: 10px;
+  transition: width .9s cubic-bezier(.22, 1, .36, 1) .3s;
+}
+.on .t::after { width: 96px; }
+
+.c {
+  position: absolute;
+  left: 56px;
+  right: 56px;
+  top: 114px;
+  bottom: 36px;
+  display: grid;
+  gap: 16px;
+}
+
+h1, h3, .big, b.m { font-family: 'Montserrat', sans-serif; font-weight: 800; letter-spacing: -0.02em; }
+
+/* Картки */
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  padding: 16px 20px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(30, 41, 59, 0.07);
+  border-top: 5px solid var(--y);
+  font-size: 18.5px;
+  line-height: 1.38;
+  color: #334155;
+  overflow: hidden;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.card b {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  color: var(--n);
+  display: block;
+  font-size: 20px;
+  margin-bottom: 5px;
+  line-height: 1.2;
+}
+.card.o { border-top-color: var(--o); }
+.card.t2 { border-top-color: var(--t); }
+
+/* KPI Блоки */
+.big { font-size: 48px; line-height: 1; }
+.big small { font-size: 22px; }
+.kpi {
+  background: var(--n-grad);
+  color: #fff;
+  border-radius: 20px;
+  padding: 16px 18px;
+  text-align: center;
+  font-size: 18px;
+  line-height: 1.3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.kpi .big { color: var(--y); margin-bottom: 6px; }
+.kpi.w {
+  background: var(--card-bg);
+  color: var(--n);
+  border: 1px solid rgba(30, 41, 59, 0.08);
+}
+.kpi.w .big { color: var(--o); }
+.kpi.o { background: var(--o-grad); }
+.kpi.o .big { color: #fff; }
+.kpi.g { background: var(--t-grad); }
+.kpi.g .big { color: #fff; }
+
+/* Анімації появи */
+.a {
+  animation: up .75s cubic-bezier(.2, .85, .25, 1) both;
+  animation-delay: calc(var(--i, 0) * .09s + .18s);
+}
+.s:not(.on) .a { opacity: 0; animation: none; }
+@keyframes up {
+  from { opacity: 0; transform: translate(var(--x, 0), var(--y, 28px)) scale(var(--s, 1)); }
+  to { opacity: 1; transform: none; }
+}
+.L { --x: -80px; --y: 0; }
+.R { --x: 80px; --y: 0; }
+.Z { --s: .88; --y: 0; }
+.T { --y: -40px; }
+
+/* Контейнери ілюстрацій */
+.ph {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(30, 41, 59, 0.08);
+  background: linear-gradient(135deg, #E6F6F4, #FFF8E1);
+}
+.ph svg, .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Мікроанімації */
+.fl { animation: fl 3.2s ease-in-out infinite; }
+@keyframes fl { 50% { transform: translateY(-7px); } }
+.sp { animation: sp 24s linear infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes sp { to { transform: rotate(360deg); } }
+.pu { animation: pu 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes pu { 50% { transform: scale(1.1); } }
+
+/* Гістограма */
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  height: 325px;
+  padding: 0 12px;
+  border-bottom: 3px solid rgba(30, 41, 59, 0.15);
+}
+.bar {
+  flex: 1;
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--n);
+}
+.bar i {
+  display: block;
+  margin-top: 6px;
+  border-radius: 14px 14px 4px 4px;
+  background: linear-gradient(180deg, #EE8A2B 0%, #F5C542 100%);
+  box-shadow: 0 6px 16px rgba(238, 138, 43, 0.25);
+  height: 0;
+}
+.on .bar i { animation: bh 1.4s cubic-bezier(.22, 1, .36, 1) .4s both; }
+@keyframes bh { from { height: 0; } to { height: var(--h); } }
+.lab {
+  display: flex;
+  gap: 18px;
+  padding: 0 12px;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 8px;
+}
+.lab span { flex: 1; }
+
+/* Лінійний графік */
+.ln { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.on .ln { animation: dr 2s cubic-bezier(.22, 1, .36, 1) .4s forwards; }
+@keyframes dr { to { stroke-dashoffset: 0; } }
+
+/* Сходинки Левіна */
+.step {
+  position: absolute;
+  bottom: 74px;
+  width: 274px;
+  border-radius: 22px 22px 6px 6px;
+  padding: 18px 20px;
+  font-size: 18px;
+  line-height: 1.35;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(30, 41, 59, 0.08);
+  transform-origin: bottom;
+}
+.step b {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 21px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* Таблиця опору (Коттер і Шлезінгер) */
+.pr {
+  display: grid;
+  grid-template-columns: 245px 48px 1fr;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(30, 41, 59, 0.07);
+  font-size: 17.5px;
+  line-height: 1.35;
+  background: var(--card-bg);
+}
+.pr > div { padding: 12px 16px; display: flex; align-items: center; }
+.pr .p {
+  background: #FFFDF7;
+  font-weight: 700;
+  color: var(--n);
+  border-left: 6px solid var(--o);
+}
+.pr .m {
+  background: var(--y-soft);
+  color: var(--o);
+  justify-content: center;
+  font-weight: 800;
+  font-size: 22px;
+  padding: 0;
+}
+.pr .r { background: #fff; color: #334155; }
+.pr .r b { color: var(--n); }
+
+/* Кільцева діаграма */
+.ring { transform: rotate(-90deg); flex-shrink: 0; }
+.ring .v { stroke-dasharray: 0 314; }
+.on .ring .v { animation: rg 1.8s cubic-bezier(.22, 1, .36, 1) .5s forwards; }
+@keyframes rg { to { stroke-dasharray: 157 314; } }
+
+/* Бейдж */
+.ch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  color: var(--o);
+  border: 1px solid rgba(238, 138, 43, 0.25);
+  border-radius: 99px;
+  padding: 7px 16px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Нотатки спікера та UI навігації */
+#nt {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 64px;
+  max-height: 34%;
+  overflow-y: auto;
+  background: rgba(15, 23, 42, 0.94);
+  backdrop-filter: blur(12px);
+  color: #F8FAFC;
+  border-radius: 18px;
+  padding: 18px 26px;
+  font-size: 18px;
+  line-height: 1.55;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: none;
+  z-index: 15;
+}
+#ui {
+  position: fixed;
+  right: 18px;
+  bottom: 16px;
+  z-index: 25;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(10px);
+  padding: 6px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font: 600 13px 'Inter', sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+#ui button {
+  border: 0;
+  border-radius: 9px;
+  padding: 6px 11px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background .2s, transform .15s;
+}
+#ui button:hover { background: var(--o); transform: translateY(-1px); }
+#ui button.act { background: var(--y); color: var(--n); }
+#cnt { padding: 0 6px; font-variant-numeric: tabular-nums; opacity: 0.9; }
+#pg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 5px;
+  background: var(--o-grad);
+  width: 0;
+  transition: width .5s cubic-bezier(.22, 1, .36, 1);
+  z-index: 10;
+}
+</style>
+</head>
+<body>
+<div id="st">
+  <div id="pg"></div>
+
+  <!-- СЛАЙД 1 -->
+  <section class="s y on" data-note="Доброго дня! Мене звати Марія Первак. Уявіть: 2022 рік, мережа втрачає понад двісті магазинів — і цього ж року подвоює виторг. Як це можливо? Мій ІНДЗ присвячено процесу проведення змін у ТОВ «Вигідна покупка» — мережі «Аврора» — у 2022–2026 роках. Об'єкт — компанія, предмет — організаційні зміни, а мета — розібрати, які зміни були проведені, чому, як і з яким результатом. Для аналізу я використала модель Курта Левіна та класифікацію методів подолання опору Коттера і Шлезінгера.">
+    <div style="position:absolute;left:56px;top:40px;width:645px">
+      <span class="ch a">ІНДЗ · Управління змінами</span>
+      <h1 class="a" style="--i:1;font-size:44px;line-height:1.12;margin:16px 0 10px;color:var(--n)">Процес проведення змін у ТОВ «Вигідна покупка»</h1>
+      <p class="a" style="--i:2;font-size:25px;font-weight:700;color:var(--o)">Мережа мультимаркетів «Аврора», 2022–2026 рр.</p>
+      <div class="g" style="display:grid;gap:11px;margin-top:22px;font-size:19px;line-height:1.38">
+        <div class="card a" style="--i:3"><b style="display:inline">Об’єкт:</b> ТОВ «Вигідна покупка» (Real Bargain LLC), мережа формату one dollar store</div>
+        <div class="card o a" style="--i:4"><b style="display:inline">Предмет:</b> види, причини, етапи та результати організаційних змін під час війни</div>
+        <div class="card t2 a" style="--i:5"><b style="display:inline">Методологія:</b> модель К. Левіна, підхід Дж. Коттера і Л. Шлезінгера</div>
+      </div>
+    </div>
+    <div class="ph a R" style="--i:1;position:absolute;right:56px;top:40px;width:468px;height:330px" data-sc="store"></div>
+    <div class="ph a Z" style="--i:4;position:absolute;right:298px;top:386px;width:226px;height:148px" data-sc="wh"></div>
+    <div class="ph a Z" style="--i:5;position:absolute;right:56px;top:386px;width:226px;height:148px" data-sc="solar"></div>
+    <div class="a" style="--i:6;position:absolute;left:56px;bottom:32px;font-size:19.5px;line-height:1.48;color:var(--muted)">
+      <b style="color:var(--n)">Виконала:</b> студентка гр. ЕКММ-11с Первак М. В. · <b style="color:var(--n)">Перевірила:</b> доц. Грищук А. М.<br>
+      Економічний факультет, кафедра менеджменту · ЛНУ імені Івана Франка · Львів, 2026
+    </div>
+  </section>
+
+  <!-- СЛАЙД 2 -->
+  <section class="s z" data-note="Візитівка компанії. ТОВ «Вигідна покупка», англійською Real Bargain LLC, зареєстроване 6 лютого 2017 року в селищі Опішня на Полтавщині, а головний офіс — у Полтаві. Статутний капітал — 14,5 мільйона гривень, основний КВЕД — 47.19. Засновник із часткою сто відсотків — кіпрська компанія «Авроритейл Інвестментс Лімітед». Кінцевий бенефіціар — Лев Жиденко, співвласники — Тарас Панасенко, Леся Клименко та фонд EEGF III від Horizon Capital, який зайшов у 2021 році. Компанія входить до АСС, ЕВА, Глобального договору ООН, UNIC та Асоціації ритейлерів України.">
+    <h2 class="t a">Візитівка компанії</h2>
+    <div class="c" style="grid-template-columns:385px 1fr;gap:20px">
+      <div style="display:grid;grid-template-rows:235px 1fr;gap:14px">
+        <div class="ph a L" data-sc="hq"></div>
+        <div class="card o a" style="--i:2"><b>🤝 Членство та стандарти</b>ACC · EBA · Глобальний договір ООН · UNIC · Асоціація ритейлерів України (RAU)</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);gap:14px">
+        <div class="card a" style="--i:1"><b>Real Bargain LLC</b>ТОВ «Вигідна покупка», ЄДРПОУ 41130363, приватна власність з іноземними інвестиціями</div>
+        <div class="card o a" style="--i:2"><b>06.02.2017</b>дата реєстрації; платник ПДВ з 01.03.2017</div>
+        <div class="card t2 a" style="--i:3"><b>Опішня → Полтава</b>юр. адреса: вул. Свято-Михайлівська, 3Б; операційний офіс — Полтава</div>
+        <div class="card a" style="--i:4"><b>14,5 млн грн · КВЕД 47.19</b>статутний капітал; роздрібна торгівля в неспеціалізованих магазинах</div>
+        <div class="card o a" style="--i:5"><b>Кіпр, Нікосія · 100%</b>засновник — «Авроритейл Інвестментс Лімітед»</div>
+        <div class="card t2 a" style="--i:6"><b>Власники</b>Л. Жиденко (бенефіціар), Т. Панасенко, Л. Клименко, EEGF III (Horizon Capital, 2021)</div>
+        <div class="card a" style="--i:7"><b>Керівництво</b>О. Доценко — директор за ЄДР; Т. Панасенко — СЕО; О. Шереметьєва — головбух</div>
+        <div class="card o a" style="--i:8"><b>Торгові марки</b>«аврора», «аврорка мультимаркет», «від 4 грн», «сезонний мастхев» · avrora.ua</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЛАЙД 3 -->
+  <section class="s" data-note="Десятиліття зростання. Мережу засновано в лютому 2011 року в Полтаві. До 2015-го було сто магазинів, до 2021-го — близько 650, і саме тоді зайшов Horizon Capital. Далі крива різко йде вгору: тисячний магазин у червні 2023-го в Івано-Франківську, півтори тисячі у вересні 2024-го в Старокостянтинові, а на кінець 2026-го — понад 1 900 в Україні та 65 у Румунії. Це майже у дев'ятнадцять разів більше, ніж у 2015 році. За 2025 рік відкрито 235 точок в Україні та 45 у Румунії, закрито 56 і 11 відповідно.">
+    <h2 class="t a">Десятиліття зростання</h2>
+    <div class="c" style="grid-template-columns:1fr 415px;gap:18px">
+      <div style="display:grid;grid-template-rows:1fr 110px;gap:14px;min-height:0">
+        <div class="card a Z" style="padding:12px 14px;border-top-color:var(--o)">
+          <svg viewBox="0 0 760 330" style="width:100%;height:100%">
+            <defs>
+              <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#EE8A2B" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#F5C542" stop-opacity="0.0"/>
+              </linearGradient>
+            </defs>
+            <g stroke="rgba(30,41,59,0.08)" stroke-dasharray="6 6">
+              <path d="M40 290H740M40 215H740M40 140H740M40 65H740"/>
+            </g>
+            <path d="M60 280 L330 205 L520 150 L620 95 L710 45 L710 290 L60 290 Z" fill="url(#areaGrad)"/>
+            <path class="ln" pathLength="1" d="M60 280 L330 205 L520 150 L620 95 L710 45" fill="none" stroke="#EE8A2B" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <g font-family="Montserrat" font-weight="800" fill="#1E293B">
+              <circle cx="60" cy="280" r="8" fill="#F5C542" stroke="#fff" stroke-width="2.5"/>
+              <text x="34" y="316" font-size="18" fill="#64748B">2015</text>
+              <text x="40" y="260" font-size="21">100</text>
+
+              <circle cx="330" cy="205" r="8" fill="#F5C542" stroke="#fff" stroke-width="2.5"/>
+              <text x="304" y="316" font-size="18" fill="#64748B">2021</text>
+              <text x="298" y="184" font-size="21">~650</text>
+
+              <circle cx="520" cy="150" r="8" fill="#F5C542" stroke="#fff" stroke-width="2.5"/>
+              <text x="494" y="316" font-size="18" fill="#64748B">2023</text>
+              <text x="484" y="129" font-size="21">1 000</text>
+
+              <circle cx="620" cy="95" r="8" fill="#F5C542" stroke="#fff" stroke-width="2.5"/>
+              <text x="594" y="316" font-size="18" fill="#64748B">2024</text>
+              <text x="582" y="74" font-size="21">1 500</text>
+
+              <circle cx="710" cy="45" r="11" fill="#149E92" stroke="#fff" stroke-width="3"/>
+              <text x="684" y="316" font-size="18" fill="#149E92">2026</text>
+              <text x="556" y="38" font-size="29" fill="#149E92">1 900+</text>
+            </g>
+          </svg>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+          <div class="kpi a" style="--i:4"><div class="big" style="font-size:36px">×<span data-n="19">19</span></div>зростання з 2015</div>
+          <div class="kpi o a" style="--i:5"><div class="big" style="font-size:36px"><span data-n="65">65</span></div>магазинів у Румунії</div>
+          <div class="kpi g a" style="--i:6"><div class="big" style="font-size:36px"><span data-n="17000">17 000</span>+</div>працівників</div>
+          <div class="kpi w a" style="--i:7"><div class="big" style="font-size:36px">4 + 2</div>РЦ і логістичні хаби</div>
+        </div>
+      </div>
+      <div class="card o a R" style="--i:3;display:grid;gap:9px;font-size:17.5px;align-content:space-between">
+        <div><b style="display:inline;color:var(--o)">2011</b> — старт у Полтаві (Жиденко, Панасенко, Клименко)</div>
+        <div><b style="display:inline;color:var(--o)">2015</b> — 100 магазинів, бренд «Аврора»</div>
+        <div><b style="display:inline;color:var(--o)">2021</b> — ЕДО, тест «МАКСІ» у Кривому Розі, Horizon Capital</div>
+        <div><b style="display:inline;color:var(--o)">2023</b> — 1 000-й магазин (Франківськ), перший у Румунії (Сучава)</div>
+        <div><b style="display:inline;color:var(--o)">2024</b> — 1 500-й (Старокостянтинів), +360 точок</div>
+        <div><b style="display:inline;color:var(--o)">2025</b> — +235 в Україні, +45 в Румунії; закрито 56 і 11</div>
+        <div><b style="display:inline;color:var(--t)">2026</b> — 1 817 + 65 (лютий), 1 900+ (липень)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЛАЙД 4 -->
+  <section class="s z" data-note="Фінансовий прорив. Виторг 2021 року — 5,82 мільярда гривень. Уже в 2022-му — 13,98, більш ніж удвічі, попри втрату магазинів. У 2023-му — 27, у 2024-му — майже 38 без ПДВ, у 2025-му — 58,6 з ПДВ. За дев'ять місяців 2026-го — 45,52 мільярда проти 34,5 торік, тобто плюс 32% — найшвидше серед десяти найбільших ритейлерів. Чистий прибуток зріс із 2,89 до 3,42 мільярда. За прибутком «Аврора» друга після «АТБ-Маркет», а п'ять із десяти лідерів ринку отримали збитки.">
+    <h2 class="t a">Фінансовий прорив, млрд грн</h2>
+    <div class="c" style="grid-template-columns:1fr 345px;gap:20px">
+      <div style="display:grid;grid-template-rows:1fr auto;gap:14px;min-height:0">
+        <div class="card a Z" style="border-top-color:var(--o)">
+          <div class="bars">
+            <div class="bar">5,82<i style="--h:36px"></i></div>
+            <div class="bar">13,98<i style="--h:84px"></i></div>
+            <div class="bar">27,01<i style="--h:152px"></i></div>
+            <div class="bar">37,98<i style="--h:214px"></i></div>
+            <div class="bar">58,6*<i style="--h:285px"></i></div>
+            <div class="bar" style="color:var(--t)">45,52<i style="--h:230px;background:var(--t-grad);box-shadow:0 6px 16px rgba(20,158,146,0.28)"></i></div>
+          </div>
+          <div class="lab"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span style="color:var(--t)">9м 2026</span></div>
+        </div>
+        <div class="card t2 a" style="--i:5"><b>Чистий прибуток, млрд грн</b>2021 — 0,43 · 2022 — 2,29 · 2023 — 4,24 · 2024 — 4,09 · 9м 2026 — 3,42 (9м 2025 — 2,89). <span style="color:var(--muted);font-size:16px">*2025 — виторг з ПДВ</span></div>
+      </div>
+      <div style="display:grid;grid-template-rows:repeat(4,1fr);gap:12px">
+        <div class="kpi a R" style="--i:2"><div class="big" style="font-size:42px">+<span data-n="32">32</span>%</div>45,52 проти 34,50 млрд за 9 міс. — №1 серед топ-10</div>
+        <div class="kpi o a R" style="--i:3"><div class="big" style="font-size:42px">№2</div>за прибутком: 3,42 млрд, після АТБ (3,70)</div>
+        <div class="kpi g a R" style="--i:4"><div class="big" style="font-size:42px">5 із 10</div>лідерів ринку — зі збитками</div>
+        <div class="kpi w a R" style="--i:5"><div class="big" style="font-size:42px">&gt;$1,4 млрд</div>виторг групи у 2025 році</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЛАЙД 5 -->
+  <section class="s y" data-note="Чому почалися зміни? Причин шість. Війна: втрата понад двісті магазинів у 2022-му та руйнування двох розподільних центрів на Київщині 28 і 31 серпня 2026 року. Ринок: інфляція, падіння доходів і конкуренція з АТБ, «Сільпо», «Форою» та EVA. Кадри: мобілізація й міграція. Внутрішній чинник — інвестиція Horizon Capital і потроєння мережі за п'ять років: ручне управління стало неможливим. Технології та регуляція — омніканальність, ЕДО, статус АЕО. І нарешті ESG: Принципи WEPs, членство в АСС, ЕВА, UNIC.">
+    <h2 class="t a">Чому «Аврора» змінювалась</h2>
+    <div class="c" style="grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr">
+      <div class="card o a" style="--i:1;display:grid;grid-template-rows:84px 1fr;gap:10px"><div class="ph" data-sc="alert"></div><div><b>⚔️ Війна · зовнішнє</b>200+ магазинів втрачено у 2022; два РЦ на Київщині зруйновано 28 і 31.08.2026</div></div>
+      <div class="card o a" style="--i:2;display:grid;grid-template-rows:84px 1fr;gap:10px"><div class="ph" data-sc="store"></div><div><b>📉 Ринок · зовнішнє</b>інфляція та падіння доходів; конкуренти — АТБ, «Сільпо», «Фора», EVA</div></div>
+      <div class="card o a" style="--i:3;display:grid;grid-template-rows:84px 1fr;gap:10px"><div class="ph" data-sc="team"></div><div><b>👷 Кадри · зовнішнє</b>мобілізація та міграція створили дефіцит персоналу в ритейлі й логістиці</div></div>
+      <div class="card t2 a" style="--i:4;display:grid;grid-template-rows:84px 1fr;gap:10px"><div class="ph" data-sc="coins"></div><div><b>💼 Інвестор · внутрішнє</b>Horizon Capital (2021); мережа ×3 за 5 років — ручне управління неможливе</div></div>
+      <div class="card t2 a" style="--i:5;display:grid;grid-template-rows:84px 1fr;gap:10px"><div class="ph" data-sc="dash"></div><div><b>💻 Технології · внутрішнє</b>омніканальність, ЕДО, уніфікація обліку, статус АЕО для виходу в ЄС</div></div>
+      <div class="card t2 a" style="--i:6;display:grid;grid-template-rows:84px 1fr;gap:10px"><div class="ph" data-sc="heart"></div><div><b>🌍 ESG · внутрішнє</b>Принципи WEPs (2024), ACC, EBA, UNIC; запит суспільства на відповідальний бізнес</div></div>
+    </div>
+  </section>
+
+  <!-- СЛАЙД 6 -->
+  <section class="s z" data-note="Перша частина шести напрямів трансформації — бізнес і географія. Антикризова логістика: потоки перенесли на захід і центр, у серпні 2026-го після ударів по двох РЦ перерозподілили їх між хабами без зупинки продажів. Сонячні станції на РЦ у Вінниці та Полтаві: 26 мільйонів інвестицій дали 12 мільйонів економії за два роки. Експансія: Румунія з жовтня 2023-го, РЦ у Бакеу, 65 магазинів і 26,3 мільона доларів виторгу; Болгарія — у підготовці. Відбудова WestGate під Києвом — 63 мільйони доларів. І формат «МАКСІ» від 400 квадратних метрів.">
+    <h2 class="t a">Напрями змін · бізнес і географія</h2>
+    <div class="c" style="grid-template-columns:1fr 490px;gap:18px">
+      <div style="display:grid;grid-template-rows:repeat(4,1fr);gap:12px;min-height:0">
+        <div class="card a L" style="--i:1;display:grid;grid-template-columns:138px 1fr;gap:14px;align-items:center;font-size:18px"><span class="big" style="font-size:38px;color:var(--o);text-align:center">200+</span><span><b>Антикризова логістика</b>релокація на захід і центр; потоки зруйнованих РЦ перерозподілено без зупинки продажів</span></div>
+        <div class="card t2 a L" style="--i:2;display:grid;grid-template-columns:138px 1fr;gap:14px;align-items:center;font-size:18px"><span class="big" style="font-size:34px;color:var(--t);text-align:center">26→12</span><span><b>Сонячні СЕС, млн грн</b>на РЦ у Вінниці та Полтаві: інвестиції 26, економія 12 за два роки</span></div>
+        <div class="card a L" style="--i:3;display:grid;grid-template-columns:138px 1fr;gap:14px;align-items:center;font-size:18px"><span class="big" style="font-size:34px;color:var(--o);text-align:center">$26,3м</span><span><b>Румунія і Болгарія</b>Сучава (2023), РЦ у Бакеу (2024), 65 магазинів; у Болгарії — юрособа й команда</span></div>
+        <div class="card o a L" style="--i:4;display:grid;grid-template-columns:138px 1fr;gap:14px;align-items:center;font-size:18px"><span class="big" style="font-size:38px;color:var(--t);text-align:center">$63м</span><span><b>WestGate і «МАКСІ»</b>відбудова комплексу (перша черга 7 000 м²) та формат магазинів від 400 м²</span></div>
+      </div>
+      <div class="ph a Z" style="--i:2" data-sc="map"></div>
+    </div>
+  </section>
+
+  <!-- СЛАЙД 7 -->
+  <section class="s" data-note="Друга частина — цифровізація та штучний інтелект. Масштаб у 1 900 магазинів неможливий без систем: WMS керує складом, TMS — транспортом, а «біржа маршрутів» робить прозорою роботу перевізників. Електронний документообіг із постачальниками економить до п'яти мільйонів гривень на рік. У магазинах — каси самообслуговування «швидкокаси» зі зірковим озвученням, які отримали премію X-Ray 2025 як інновація року, та прайс-чекери власного виробництва. Додайте інтернет-магазин, застосунок, чат-боти і курси з озвученням на основі ШІ. За 2025 рік — понад 370 мільйонів покупок.">
+    <h2 class="t a">Напрями змін · цифровізація та ШІ</h2>
+    <div class="c" style="grid-template-columns:410px 1fr;gap:18px">
+      <div style="display:grid;grid-template-rows:1fr 1fr;gap:14px">
+        <div class="ph a L" data-sc="kiosk"></div>
+        <div class="ph a L" style="--i:2" data-sc="dash"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:14px">
+        <div class="card a" style="--i:1"><b>📦 WMS і TMS</b>управління складом і транспортом — основа масштабування мережі</div>
+        <div class="card o a" style="--i:2"><b>🧭 «Біржа маршрутів»</b>прозора взаємодія з перевізниками в єдиній системі</div>
+        <div class="card t2 a" style="--i:3"><b>📄 ЕДО</b>електронний документообіг із постачальниками: до 5 млн грн економії щороку</div>
+        <div class="card a" style="--i:4"><b>⭐ «Швидкокаси»</b>самообслуговування зі зірковим озвученням; премія X-Ray 2025; прайс-чекери власного виробництва</div>
+        <div class="card o a" style="--i:5"><b>📱 Омніканальність</b>avrora.ua (MVP), мобільний застосунок, внутрішні чат-боти; 370+ млн покупок</div>
+        <div class="card t2 a" style="--i:6"><b>🤖 ШІ та навчання</b>LMS-академія, інклюзивні курси з озвученням на основі штучного інтелекту</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЛАЙД 8 -->
+  <section class="s y" data-note="Етапи змін за моделлю Курта Левіна. Перший — розморожування, 2022 рік: втрата магазинів зруйнувала довоєнні плани, і компанія перебудувала логістику. Другий — старт руху в 2023-му: тисячний магазин, Румунія, сонячні станції та ветеранська програма «Траєкторія». Третій — активне здійснення змін у 2024–2025: плюс 595 магазинів, WMS, TMS, LMS, РЦ у Бакеу, перша черга WestGate і статус АЕО. Четвертий — закріплення в 2026-му: Aurora Next, підготовка до Болгарії і стійкість після ударів по РЦ.">
+    <h2 class="t a">Модель Курта Левіна</h2>
+    <div class="card o a" style="--i:1;position:absolute;left:56px;top:114px;width:580px;height:146px;font-size:19px">
+      <b>Три стадії — чотири кроки «Аврори»</b>
+      Класична схема «розморожування → рух → закріплення»: у «Аврорі» стадію руху можна розділити на підготовку й активне здійснення змін. Кожна сходинка — новий рівень масштабу й керованості.
+    </div>
+    <div class="ph a Z" style="--i:2;position:absolute;left:56px;top:276px;width:274px;height:142px" data-sc="wh"></div>
+    <div class="ph a Z" style="--i:3;position:absolute;left:354px;top:276px;width:282px;height:76px" data-sc="alert"></div>
+    <div class="ph a Z" style="--i:4;position:absolute;left:656px;top:114px;width:274px;height:146px" data-sc="solar"></div>
+
+    <div class="step a" style="--i:1;--y:70px;left:56px;height:244px;background:linear-gradient(180deg,#E0F4F2,#C6ECE8);color:var(--n)">
+      <b>❄️ 1 · Розморожування</b>2022: втрата 200+ магазинів, релокація, перебудова логістики
+    </div>
+    <div class="step a" style="--i:2;--y:70px;left:354px;height:296px;background:#fff;color:var(--n)">
+      <b>🚀 2 · Старт руху</b>2023: 1 000-й магазин, Румунія, СЕС, програма «Траєкторія»
+    </div>
+    <div class="step a" style="--i:3;--y:70px;left:652px;height:352px;background:linear-gradient(180deg,#FDE047,#F5C542);color:var(--n)">
+      <b>⚙️ 3 · Здійснення</b>2024–25: +595 магазинів, WMS/TMS/LMS, Бакеу, WestGate, статус АЕО
+    </div>
+    <div class="step a" style="--i:4;--y:70px;left:950px;height:412px;background:var(--o-grad);color:#fff">
+      <b>🧊 4 · Закріплення</b>2026: фонд Aurora Next, Болгарія, стійкість після атак на РЦ
+    </div>
+    <div style="position:absolute;left:56px;right:56px;bottom:56px;height:18px;background:var(--n-grad);border-radius:99px;box-shadow:var(--shadow-sm)"></div>
+  </section>
+
+  <!-- СЛАЙД 9 -->
+  <section class="s z" data-note="Опір змінам. Компанія не публікує статистики конфліктів, але за матеріалами інтерв'ю та HR-проєктів можна виокремити чотири джерела опору, а методи їх подолання відповідають класифікації Коттера і Шлезінгера. Воєнний стрес гасили підтримкою: офіційна зарплата 18–21 тисяча для продавців, повна компенсація проїзду, знижка п'ятнадцять відсотків, доплати ВПО. Страх технологій — навчанням: понад 60 програм, LMS, бізнес-симуляції й екскурсії. Ветерани — посада Chief Veterans Officer і 108 людей у штаті. А в Румунії довелося діяти жорстко: перезавантаження команди 2024 року Лев Жиденко назвав найскладнішим рішенням року.">
+    <h2 class="t a">Подолання опору · Коттер і Шлезінгер</h2>
+    <div class="c" style="grid-template-columns:1fr 330px;gap:18px">
+      <div style="display:grid;grid-template-rows:repeat(4,1fr);gap:13px">
+        <div class="pr a L" style="--i:1"><div class="p">😟 Воєнний стрес і міграція</div><div class="m">→</div><div class="r"><span><b>Допомога і підтримка:</b> зарплата 18–21 тис. грн, 100% проїзду, знижка 15%, ВПО +1 000 грн, юр. консультації</span></div></div>
+        <div class="pr a L" style="--i:2"><div class="p">💻 Страх нових технологій</div><div class="m">→</div><div class="r"><span><b>Навчання і комунікація:</b> центр 60+ програм, LMS, чат-боти, екскурсії та бізнес-симуляції Lean/Kaizen</span></div></div>
+        <div class="pr a L" style="--i:3"><div class="p">🎖️ Реінтеграція ветеранів</div><div class="m">→</div><div class="r"><span><b>Залучення:</b> Chief Veterans Officer, 108 ветеранів (32 з інвалідністю), дистанційні вакансії з обладнанням</span></div></div>
+        <div class="pr a L" style="--i:4"><div class="p">🇷🇴 Менеджмент у Румунії</div><div class="m">→</div><div class="r"><span><b>Кадрові рішення:</b> перезавантаження команди у 2024 — «найскладніше рішення року» (Л. Жиденко)</span></div></div>
+      </div>
+      <div style="display:grid;grid-template-rows:1fr 1fr;gap:14px">
+        <div class="ph a R" style="--i:2" data-sc="team"></div>
+        <div class="ph a R" style="--i:4" data-sc="vet"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЛАЙД 10 -->
+  <section class="s" data-note="Результати змін. Економічні: за 2025 рік мережа сплатила понад 8,6 мільярда гривень податків — це топ-20 в Україні та перше місце в Полтавській громаді; індекс лояльності NPS зріс до 59, а в 2026 році компанія стала лідером ритейлу за версією Awards 360. Соціальні: з лютого 2022 року на підтримку Сил оборони та благодійність спрямовано 929 мільйонів гривень, ще понад 110 мільйонів — на освіту; ветеранське підприємництво отримало 20 мільйонів грантів; понад 600 українських виробників формують половину асортименту.">
+    <h2 class="t a">Економічна та соціальна ефективність</h2>
+    <div class="c" style="grid-template-columns:1fr 1fr;gap:18px">
+      <div style="display:grid;grid-template-rows:138px 1fr;gap:13px">
+        <div class="ph a L" data-sc="coins"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px">
+          <div class="kpi a Z" style="--i:2"><div class="big" style="font-size:42px"><span data-n="8.6" data-d="1">8,6</span> млрд</div>грн податків за 2025: топ-20 України, №1 у Полтавській громаді</div>
+          <div class="kpi o a Z" style="--i:3"><div class="big" style="font-size:42px">NPS <span data-n="59">59</span></div>індекс лояльності клієнтів</div>
+          <div class="kpi w a Z" style="--i:4"><div class="big" style="font-size:42px"><span data-n="1000">1 000</span></div>нових робочих місць заплановано в WestGate</div>
+          <div class="kpi g a Z" style="--i:5"><div class="big" style="font-size:35px">ТОП-50</div>роботодавців 2026 (NV та Odgers); Awards 360 — лідер ритейлу</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-rows:138px 1fr;gap:13px">
+        <div class="ph a R" data-sc="heart"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px">
+          <div class="kpi a Z" style="--i:2"><div class="big" style="font-size:42px"><span data-n="929">929</span> млн</div>грн Силам оборони та на благодійність (322 — у 2025)</div>
+          <div class="kpi o a Z" style="--i:3"><div class="big" style="font-size:42px"><span data-n="110">110</span>+ млн</div>грн на освіту: 9 300 школярів, 15 000 підручників</div>
+          <div class="kpi w a Z" style="--i:4"><div class="big" style="font-size:42px"><span data-n="20">20</span> млн</div>грн грантів «Траєкторія» (нагорода UN Global Compact 2024)</div>
+          <div class="kpi g a Z" style="--i:5;flex-direction:row;gap:12px;align-items:center;padding:12px 14px">
+            <svg class="ring" width="84" height="84" viewBox="0 0 110 110">
+              <circle cx="55" cy="55" r="50" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="14"/>
+              <circle class="v" cx="55" cy="55" r="50" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+            </svg>
+            <span style="text-align:left;font-size:16.5px;line-height:1.25"><b class="big" style="font-size:32px;color:#fff">50%</b><br>асортименту — 600+ українських виробників</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЛАЙД 11 -->
+  <section class="s y" data-note="Висновки. Секрет стійкості «Аврори» — у синергії трьох складників. Перший — культура Lean і Kaizen: вона робить процеси керованими навіть при зростанні у рази. Другий — швидкість антикризових рішень: від втрати двохсот магазинів до подвоєння виторгу за один рік. Третій — людиноцентричність: навчання, підтримка, ветерани й чесні умови праці. Модель Левіна підтвердилась на практиці. І головний висновок для теорії управління змінами: зміни працюють тоді, коли стають культурою, а не разовою подією. Дякую!">
+    <h2 class="t a">Секрет стійкості «Аврори»</h2>
+    <div class="c" style="grid-template-columns:1fr 430px;gap:20px">
+      <div style="display:grid;grid-template-rows:repeat(3,1fr);gap:14px">
+        <div class="card a L" style="--i:1;display:flex;gap:18px;align-items:center;font-size:19.5px"><span style="font-size:48px">♻️</span><span><b>Lean + Kaizen</b>постійне вдосконалення й цифровізація зробили мережу керованою при зростанні у рази</span></div>
+        <div class="card o a L" style="--i:2;display:flex;gap:18px;align-items:center;font-size:19.5px"><span style="font-size:48px">⚡</span><span><b>Швидкість рішень</b>антикризова гнучкість перетворила втрату магазинів на експансію на захід і в ЄС</span></div>
+        <div class="card t2 a L" style="--i:3;display:flex;gap:18px;align-items:center;font-size:19.5px"><span style="font-size:48px">❤️</span><span><b>Людиноцентричність</b>навчання, підтримка, ветерани та чесні умови праці знизили опір змінам</span></div>
+      </div>
+      <div style="display:grid;grid-template-rows:1fr auto;gap:14px">
+        <div class="ph a R" style="--i:2" data-sc="team"></div>
+        <div class="kpi a Z" style="--i:5;padding:22px">
+          <b class="big" style="font-size:29px;color:var(--y);margin-bottom:8px">Зміни — це культура,</b>
+          а не разова подія. Саме це зробило «Аврору» одним із найприбутковіших ритейлерів України.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЛАЙД 12 -->
+  <section class="s z" data-note="Список використаних джерел згруповано за категоріями: офіційні реєстри та дані компанії, аналітика й ділові медіа, наукова література — підручник «Управління змінами» та стаття Коттера і Шлезінгера в Harvard Business Review. Дякую за увагу! Буду рада відповісти на ваші запитання.">
+    <h2 class="t a">Список використаних джерел</h2>
+    <div class="c" style="grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 148px;gap:16px">
+      <div class="card a" style="--i:1;font-size:15.5px;line-height:1.45">
+        <b>🏛️ Реєстри та компанія</b>
+        1. Clarity Project, ЄДР 41130363<br>
+        2. LIGA360, 2026<br>
+        3. Pravosvit, 2026<br>
+        4. Вікіпедія: «Аврора (мережа)»<br>
+        11. robota.avrora.ua, 16.03.2026<br>
+        13. robota.avrora.ua, 01.12.2025<br>
+        16. corporate.avrora.ua/news
+      </div>
+      <div class="card o a" style="--i:2;font-size:15.5px;line-height:1.45">
+        <b>📰 Аналітика та медіа</b>
+        5–6. Опендатабот (Цензор.НЕТ, Комерсант Український), 07.12.2026<br>
+        7–9. Forbes Ukraine, 2025–2026<br>
+        10. Cases.media, 06.10.2025<br>
+        12. ШОТАМ, 19.11.2025
+      </div>
+      <div class="card t2 a" style="--i:3;font-size:15.5px;line-height:1.45">
+        <b>📚 Наукова література</b>
+        14. Грибик І. І., Смолінська Н. В., Грищук А. М. та ін. Управління змінами. Львів: Растр-7, 2023. 246 с.<br>
+        15. Kotter J. P., Schlesinger L. A. Choosing Strategies for Change. HBR, 2008, 86 (7/8), 130–139
+      </div>
+      <div class="ph a Z" style="--i:4;grid-column:span 1" data-sc="store"></div>
+      <div class="kpi a Z" style="--i:5;grid-column:span 2;background:linear-gradient(135deg,#F5C542 0%,#EE8A2B 100%);color:var(--n);flex-direction:row;gap:22px;align-items:center;justify-content:center;border:none">
+        <span class="big" style="font-size:54px;color:var(--n);margin:0">Дякую за увагу!</span>
+        <span class="fl" style="font-size:56px">☀️</span>
+      </div>
+    </div>
+  </section>
+
+  <div id="nt"></div>
+</div>
+
+<div id="ui">
+  <button id="prev" title="Попередній слайд (←)">←</button>
+  <span id="cnt">1 / 12</span>
+  <button id="next" title="Наступний слайд (→)">→</button>
+  <button id="btnNote" title="Нотатки спікера (N)">Нотатки</button>
+  <button id="btnFs" title="На весь екран (F)">⛶</button>
+</div>
+
+<script>
+// Сучасні векторні ілюстрації для всіх блоків data-sc
+const SCENES = {
+  store: `<svg viewBox="0 0 480 330"><defs><linearGradient id="gSt" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF5D6"/><stop offset="100%" stop-color="#E0F5F2"/></linearGradient></defs><rect width="480" height="330" fill="url(#gSt)"/><circle cx="390" cy="70" r="90" fill="#F5C542" opacity="0.25"/><rect x="65" y="95" width="350" height="190" rx="18" fill="#fff" stroke="#1E293B" stroke-width="4"/><rect x="55" y="75" width="370" height="48" rx="14" fill="#F5C542" stroke="#1E293B" stroke-width="4"/><text x="240" y="106" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="24" fill="#1E293B">АВРОРА МУЛЬТИМАРКЕТ</text><rect x="95" y="145" width="115" height="140" rx="10" fill="#D5F3F0" stroke="#149E92" stroke-width="3"/><rect x="235" y="145" width="150" height="95" rx="10" fill="#FFF8E1" stroke="#EE8A2B" stroke-width="3"/><circle cx="152" cy="215" r="18" fill="#EE8A2B"/><path d="M144 215l6 6 12-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="40" y="283" width="400" height="12" rx="6" fill="#1E293B"/></svg>`,
+  wh: `<svg viewBox="0 0 300 180"><rect width="300" height="180" fill="#E6F6F4"/><path d="M30 85L150 35L270 85V155H30Z" fill="#fff" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/><rect x="60" y="105" width="44" height="50" rx="6" fill="#F5C542"/><rect x="115" y="95" width="44" height="60" rx="6" fill="#EE8A2B"/><rect x="170" y="112" width="44" height="43" rx="6" fill="#149E92"/><circle cx="245" cy="45" r="22" fill="#F5C542" opacity="0.6"/></svg>`,
+  solar: `<svg viewBox="0 0 300 180"><rect width="300" height="180" fill="#FFF7DC"/><circle cx="242" cy="46" r="26" fill="#F5C542" class="pu"/><g transform="skewX(-18) translate(65,68)"><rect width="175" height="78" rx="10" fill="#1E293B" stroke="#149E92" stroke-width="3"/><path d="M0 26H175M0 52H175M44 0V78M88 0V78M132 0V78" stroke="#38BDF8" stroke-width="2"/></g><path d="M40 155H260" stroke="#149E92" stroke-width="5" stroke-linecap="round"/></svg>`,
+  hq: `<svg viewBox="0 0 400 240"><rect width="400" height="240" fill="#E6F6F4"/><rect x="95" y="36" width="210" height="175" rx="16" fill="#fff" stroke="#1E293B" stroke-width="3.5"/><rect x="125" y="64" width="40" height="32" rx="6" fill="#F5C542"/><rect x="180" y="64" width="40" height="32" rx="6" fill="#149E92"/><rect x="235" y="64" width="40" height="32" rx="6" fill="#F5C542"/><rect x="125" y="110" width="40" height="32" rx="6" fill="#149E92"/><rect x="180" y="110" width="40" height="32" rx="6" fill="#EE8A2B"/><rect x="235" y="110" width="40" height="32" rx="6" fill="#149E92"/><rect x="172" y="160" width="56" height="51" rx="8" fill="#1E293B"/><rect x="55" y="208" width="290" height="10" rx="5" fill="#1E293B"/></svg>`,
+  alert: `<svg viewBox="0 0 320 100"><rect width="320" height="100" fill="#FFF1E6"/><polygon points="160,16 205,84 115,84" fill="#EE8A2B" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/><text x="160" y="73" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="34" fill="#fff">!</text><circle cx="65" cy="50" r="18" fill="#F5C542" opacity="0.5"/><circle cx="255" cy="50" r="18" fill="#F5C542" opacity="0.5"/></svg>`,
+  team: `<svg viewBox="0 0 360 180"><rect width="360" height="180" fill="#EBF8F6"/><circle cx="115" cy="68" r="24" fill="#F5C542" stroke="#1E293B" stroke-width="3"/><path d="M75 145c0-25 80-25 80 0" fill="#F5C542" stroke="#1E293B" stroke-width="3"/><circle cx="245" cy="68" r="24" fill="#149E92" stroke="#1E293B" stroke-width="3"/><path d="M205 145c0-25 80-25 80 0" fill="#149E92" stroke="#1E293B" stroke-width="3"/><circle cx="180" cy="58" r="28" fill="#EE8A2B" stroke="#1E293B" stroke-width="3"/><path d="M132 148c0-30 96-30 96 0" fill="#EE8A2B" stroke="#1E293B" stroke-width="3"/></svg>`,
+  coins: `<svg viewBox="0 0 400 150"><rect width="400" height="150" fill="#FFF8E1"/><g stroke="#1E293B" stroke-width="3"><ellipse cx="140" cy="110" rx="45" ry="14" fill="#F5C542"/><ellipse cx="140" cy="94" rx="45" ry="14" fill="#F5C542"/><ellipse cx="140" cy="78" rx="45" ry="14" fill="#EE8A2B"/><ellipse cx="250" cy="110" rx="45" ry="14" fill="#149E92"/><ellipse cx="250" cy="94" rx="45" ry="14" fill="#149E92"/><ellipse cx="250" cy="78" rx="45" ry="14" fill="#F5C542"/><ellipse cx="250" cy="62" rx="45" ry="14" fill="#F5C542"/></g></svg>`,
+  dash: `<svg viewBox="0 0 400 180"><rect width="400" height="180" fill="#E6F6F4"/><rect x="55" y="24" width="290" height="132" rx="16" fill="#fff" stroke="#1E293B" stroke-width="3.5"/><rect x="80" y="48" width="95" height="84" rx="10" fill="#FFF8E1"/><path d="M95 112L118 85L138 98L160 66" fill="none" stroke="#EE8A2B" stroke-width="4.5" stroke-linecap="round"/><rect x="195" y="48" width="125" height="22" rx="8" fill="#149E92"/><rect x="195" y="80" width="95" height="16" rx="8" fill="#CBD5E1"/><rect x="195" y="106" width="115" height="16" rx="8" fill="#F5C542"/></svg>`,
+  heart: `<svg viewBox="0 0 400 150"><rect width="400" height="150" fill="#FFF3E6"/><path d="M200 124C200 124 125 82 125 48C125 28 142 16 160 16C176 16 190 26 200 40C210 26 224 16 240 16C258 16 275 28 275 48C275 82 200 124 200 124Z" fill="#EE8A2B" stroke="#1E293B" stroke-width="3.5" class="pu"/></svg>`,
+  map: `<svg viewBox="0 0 490 540"><rect width="490" height="540" fill="#E6F6F4"/><circle cx="245" cy="270" r="195" fill="#fff" stroke="#149E92" stroke-width="4" stroke-dasharray="10 8"/><path d="M135 320Q215 210 330 220T375 340" fill="none" stroke="#EE8A2B" stroke-width="6" stroke-linecap="round"/><g font-family="Montserrat" font-weight="800" font-size="18" fill="#1E293B"><circle cx="290" cy="215" r="14" fill="#F5C542" stroke="#1E293B" stroke-width="3"/><text x="290" y="190" text-anchor="middle">🇺🇦 Україна (1 900+)</text><circle cx="195" cy="315" r="13" fill="#149E92" stroke="#1E293B" stroke-width="3"/><text x="195" y="352" text-anchor="middle">🇷🇴 Румунія (65)</text><circle cx="245" cy="405" r="11" fill="#EE8A2B" stroke="#1E293B" stroke-width="3"/><text x="245" y="438" text-anchor="middle">🇧🇬 Болгарія (старт)</text></g></svg>`,
+  kiosk: `<svg viewBox="0 0 400 220"><rect width="400" height="220" fill="#FFF7DC"/><rect x="135" y="22" width="130" height="176" rx="18" fill="#1E293B"/><rect x="150" y="38" width="100" height="92" rx="10" fill="#149E92"/><circle cx="200" cy="84" r="22" fill="#F5C542"/><path d="M191 84l7 7 13-13" stroke="#1E293B" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="162" y="146" width="76" height="14" rx="7" fill="#F5C542"/></svg>`,
+  vet: `<svg viewBox="0 0 360 180"><rect width="360" height="180" fill="#FFF8E1"/><polygon points="180,25 225,65 208,135 152,135 135,65" fill="#149E92" stroke="#1E293B" stroke-width="3.5"/><polygon points="180,45 190,72 218,72 195,88 204,115 180,98 156,115 165,88 142,72 170,72" fill="#F5C542"/></svg>`
+};
+
+document.querySelectorAll('.ph[data-sc]').forEach(el => {
+  const k = el.dataset.sc;
+  if (SCENES[k]) el.innerHTML = SCENES[k];
+});
+
+// Адаптивне масштабування полотна 1280x720
+const st = document.getElementById('st');
+function fit() {
+  const k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+  st.style.transform = `translate(-50%, -50%) scale(${k})`;
+}
+window.addEventListener('resize', fit);
+fit();
+
+// Логіка перемикання слайдів
+const slides = [...document.querySelectorAll('.s')];
+const pg = document.getElementById('pg');
+const cnt = document.getElementById('cnt');
+const nt = document.getElementById('nt');
+let idx = 0, showNote = false;
+
+function animateNumbers(slide) {
+  slide.querySelectorAll('[data-n]').forEach(el => {
+    const target = parseFloat(el.dataset.n);
+    const dec = parseInt(el.dataset.d || '0', 10);
+    const dur = 1100;
+    const t0 = performance.now();
+    function step(now) {
+      const p = Math.min(1, (now - t0) / dur);
+      const ease = 1 - Math.pow(1 - p, 3);
+      const val = target * ease;
+      el.textContent = dec ? val.toFixed(dec).replace('.', ',') : Math.round(val).toLocaleString('uk-UA');
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+function go(n) {
+  idx = (n + slides.length) % slides.length;
+  slides.forEach((s, i) => s.classList.toggle('on', i === idx));
+  pg.style.width = ((idx + 1) / slides.length * 100) + '%';
+  cnt.textContent = `${idx + 1} / ${slides.length}`;
+  nt.textContent = slides[idx].dataset.note || '';
+  animateNumbers(slides[idx]);
+}
+
+document.getElementById('prev').onclick = () => go(idx - 1);
+document.getElementById('next').onclick = () => go(idx + 1);
+document.getElementById('btnNote').onclick = () => {
+  showNote = !showNote;
+  nt.style.display = showNote ? 'block' : 'none';
+  document.getElementById('btnNote').classList.toggle('act', showNote);
+};
+document.getElementById('btnFs').onclick = () => {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+};
+
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(idx + 1); }
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(idx - 1); }
+  if (e.key.toLowerCase() === 'n') document.getElementById('btnNote').click();
+  if (e.key.toLowerCase() === 'f') document.getElementById('btnFs').click();
+});
+
+go(0);
+</script>
+</body>
+</html>
